@@ -90,7 +90,7 @@ $specificAnswers = [
     "lucia or mandy" => "dutch",
     "witamy" => "w kolonii",
     "plan" => "JEWDERLINDE",
-    "jebać" => "disa",
+    "jebać" => "disa-",
     "cj" => "OOOOOHH MYYY DOOOOGG WAZZAP MAN"
 
 ];
@@ -178,6 +178,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["myInput"])) {
             <img id="adve" src="adv.png" alt="Reklama">
         </a>
     </section>
+    <p><a target="_blank" href="https://youtu.be/zUaIUUppxo0">Nasz hymn</a></p>
 </section>
 
 <!-- ==================================================
