@@ -80,7 +80,19 @@ $specificAnswers = [
     "praca" => "GET A JOB beegaA",
     "y are you gay" => "u are gae",
     "cj" => "OOOOOHH MYYY DOOOOGG WAZZAP MAN",
-    "wina" => "tuska"
+    "wina" => "tuska",
+    "jaki kebs warjacie" => "misionymisony",
+    "n" => "i",
+    "f4j" => "im going to commit mass genocide in the bosnian district of shitholia ts dog",
+    "why" => "why not",
+    "hello" => "get out",
+    "squid games" => "fidget spinner jest starszy od goscia",
+    "lucia or mandy" => "dutch",
+    "witamy" => "w kolonii",
+    "plan" => "JEWDERLINDE",
+    "jebać" => "disa",
+    "cj" => "OOOOOHH MYYY DOOOOGG WAZZAP MAN"
+
 ];
 
 $randomAnswers = [
@@ -115,11 +127,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["myInput"])) {
         if (strtolower($input) === "bad apple") {
             $image = "bad apple.gif";
         } elseif (strtolower($input) === "hot man") {
-            $image = "hotlettuce.png";
+            $image = "hotman.gif";
         } elseif (strtolower($input) === "praca") {
             $image = "job.png";
         } elseif (strtolower($input) === "cj") {
             $image = "smallfog.gif";
+            } elseif (strtolower($input) === "witamy") {
+            $image = "goththick.gif";
+            } elseif (strtolower($input) === "plan") {
+            $image = "dutchzydderlinde.gif";
         } elseif (strtolower($input) === "wina") {
             $image = "tuskotronik.gif";
         }
