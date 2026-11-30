@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Paź 26, 2026 at 07:12 AM
--- Wersja serwera: 10.4.32-MariaDB
--- Wersja PHP: 8.2.12
+-- Generation Time: Lis 30, 2026 at 08:24 AM
+-- Wersja serwera: 10.11.16-MariaDB
+-- Wersja PHP: 8.5.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `sdkkbase`
+-- Baza danych: `sdkkbase`
 --
 
 -- --------------------------------------------------------
@@ -36,7 +36,7 @@ CREATE TABLE `casepc` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `casepc`
+-- Zrzut danych tabeli `casepc`
 --
 
 INSERT INTO `casepc` (`id`, `Nazwa`, `producent`, `cena`, `typ`) VALUES
@@ -62,7 +62,7 @@ CREATE TABLE `cpu` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `cpu`
+-- Zrzut danych tabeli `cpu`
 --
 
 INSERT INTO `cpu` (`id`, `Producent`, `Name`, `socket`, `Cena`) VALUES
@@ -100,7 +100,7 @@ CREATE TABLE `cpucooler` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `cpucooler`
+-- Zrzut danych tabeli `cpucooler`
 --
 
 INSERT INTO `cpucooler` (`id`, `Nazwa`, `Producent`, `typ`, `cena`) VALUES
@@ -128,7 +128,7 @@ CREATE TABLE `gpu` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `gpu`
+-- Zrzut danych tabeli `gpu`
 --
 
 INSERT INTO `gpu` (`id`, `producent`, `model`, `cena`) VALUES
@@ -160,7 +160,7 @@ CREATE TABLE `motherboard` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `motherboard`
+-- Zrzut danych tabeli `motherboard`
 --
 
 INSERT INTO `motherboard` (`id`, `producent`, `Nazwa`, `socket`, `cena`, `ddr`) VALUES
@@ -192,7 +192,7 @@ CREATE TABLE `psu` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `psu`
+-- Zrzut danych tabeli `psu`
 --
 
 INSERT INTO `psu` (`id`, `Nazwa`, `producent`, `moc`, `cena`) VALUES
@@ -218,7 +218,7 @@ CREATE TABLE `ram` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `ram`
+-- Zrzut danych tabeli `ram`
 --
 
 INSERT INTO `ram` (`id`, `Nazwa`, `producent`, `cena`, `ddr`) VALUES
@@ -248,7 +248,7 @@ CREATE TABLE `ssd` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `ssd`
+-- Zrzut danych tabeli `ssd`
 --
 
 INSERT INTO `ssd` (`id`, `Nazwa`, `producent`, `pojemnosc`, `cena`) VALUES
@@ -274,7 +274,7 @@ CREATE TABLE `thermo` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `thermo`
+-- Zrzut danych tabeli `thermo`
 --
 
 INSERT INTO `thermo` (`id`, `Nazwa`, `producent`, `typ`, `cena`) VALUES
@@ -344,59 +344,59 @@ ALTER TABLE `thermo`
   ADD PRIMARY KEY (`id`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT dla zrzuconych tabel
 --
 
 --
--- AUTO_INCREMENT for table `casepc`
+-- AUTO_INCREMENT dla tabeli `casepc`
 --
 ALTER TABLE `casepc`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT for table `cpu`
+-- AUTO_INCREMENT dla tabeli `cpu`
 --
 ALTER TABLE `cpu`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
--- AUTO_INCREMENT for table `cpucooler`
+-- AUTO_INCREMENT dla tabeli `cpucooler`
 --
 ALTER TABLE `cpucooler`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
--- AUTO_INCREMENT for table `gpu`
+-- AUTO_INCREMENT dla tabeli `gpu`
 --
 ALTER TABLE `gpu`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
--- AUTO_INCREMENT for table `motherboard`
+-- AUTO_INCREMENT dla tabeli `motherboard`
 --
 ALTER TABLE `motherboard`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
--- AUTO_INCREMENT for table `psu`
+-- AUTO_INCREMENT dla tabeli `psu`
 --
 ALTER TABLE `psu`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT for table `ram`
+-- AUTO_INCREMENT dla tabeli `ram`
 --
 ALTER TABLE `ram`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT for table `ssd`
+-- AUTO_INCREMENT dla tabeli `ssd`
 --
 ALTER TABLE `ssd`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT for table `thermo`
+-- AUTO_INCREMENT dla tabeli `thermo`
 --
 ALTER TABLE `thermo`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;

@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Paź 05, 2026 at 11:59 AM
--- Wersja serwera: 10.4.32-MariaDB
--- Wersja PHP: 8.2.12
+-- Generation Time: Lis 30, 2026 at 12:08 PM
+-- Wersja serwera: 10.11.16-MariaDB
+-- Wersja PHP: 8.5.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,8 +18,41 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `sdkkbase`
+-- Baza danych: `sdkkbase`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Struktura tabeli dla tabeli `casepc`
+--
+
+CREATE TABLE `casepc` (
+  `id` int(200) NOT NULL,
+  `Nazwa` varchar(200) NOT NULL,
+  `producent` varchar(200) NOT NULL,
+  `cena` varchar(200) NOT NULL,
+  `typ` varchar(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
+
+--
+-- Zrzut danych tabeli `casepc`
+--
+
+INSERT INTO `casepc` (`id`, `Nazwa`, `producent`, `cena`, `typ`) VALUES
+(1, 'KRUX Vako', 'KRUX', '170', 'stan'),
+(2, 'ENDORFY Ventum 200 ARGB', 'ENDORFY', '230', 'stan'),
+(3, 'SMX Pyxis', 'SMX', '380', 'stan'),
+(4, 'Lian Li O11 Dynamic Mini V2 Flow', 'Lian Li', '420', 'tank'),
+(5, 'MSI MAG PANO 100R PZ', 'MSI', '510', 'tank'),
+(6, 'ASUS ROG HYPERION GR701', 'ASUS', '1690', 'stan'),
+(7, 'Corsair FRAME 4000D RS Black', 'Corsair', '400', 'stan'),
+(8, 'ENDORFY Fishtank 6000 Corona', 'ENDORFY', '560', 'tank'),
+(9, 'Fractal Design Pop 2 Vision', 'Fractal Design', '470', 'tank'),
+(10, 'Rampage Sealite 7xFan ARGB', 'Rampage', '390', 'tank'),
+(11, 'MODECOM Volcano Panorama APEX ARGB 5F Gray', 'MODECOM', '460', 'tank'),
+(12, 'Deepcool CG330 3F Black', 'Deepcool', '230', 'tank'),
+(13, 'ENDORFY Arx 700 Air', 'ENDORFY', '400', 'stan');
 
 -- --------------------------------------------------------
 
@@ -36,7 +69,7 @@ CREATE TABLE `cpu` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `cpu`
+-- Zrzut danych tabeli `cpu`
 --
 
 INSERT INTO `cpu` (`id`, `Producent`, `Name`, `socket`, `Cena`) VALUES
@@ -74,7 +107,7 @@ CREATE TABLE `cpucooler` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `cpucooler`
+-- Zrzut danych tabeli `cpucooler`
 --
 
 INSERT INTO `cpucooler` (`id`, `Nazwa`, `Producent`, `typ`, `cena`) VALUES
@@ -86,7 +119,12 @@ INSERT INTO `cpucooler` (`id`, `Nazwa`, `Producent`, `typ`, `cena`) VALUES
 (6, 'be quiet! Pure Rock Pro 3 2x120mm', 'be quiet!', 'radiator', '209'),
 (7, 'ENDORFY Fortis 5 Black ARGB 140mm', 'ENDORFY', 'radiator', '260'),
 (8, 'Arctic Freezer 8A 100mm', 'Arctic Freezer', 'radiator', '80'),
-(9, 'Thermalright Peerless Assassin 120 SE 120mm', 'Thermalright', 'radiator', '190');
+(9, 'Thermalright Peerless Assassin 120 SE 120mm', 'Thermalright', 'radiator', '190'),
+(10, 'be quiet! Pure Loop 3 360mm 3x120mm', 'be quiet!', 'AIO', '400'),
+(11, 'be quiet! Dark Rock Pro 6 120x135mm', 'be quiet!', 'Radiator', '450'),
+(12, 'APNX AP1-V White 120mm', 'APNX', 'Radiator', '240'),
+(13, 'MSI MAG CoreFrozr AA13 120mm', 'MSI', 'Radiator', '160'),
+(14, 'Sudokoo ENERGLO 240 2x120mm', 'Sudokoo', 'AIO', '450');
 
 -- --------------------------------------------------------
 
@@ -102,7 +140,7 @@ CREATE TABLE `gpu` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `gpu`
+-- Zrzut danych tabeli `gpu`
 --
 
 INSERT INTO `gpu` (`id`, `producent`, `model`, `cena`) VALUES
@@ -129,26 +167,27 @@ CREATE TABLE `motherboard` (
   `producent` varchar(200) NOT NULL,
   `Nazwa` varchar(200) NOT NULL,
   `socket` varchar(200) NOT NULL,
-  `cena` varchar(200) NOT NULL
+  `cena` varchar(200) NOT NULL,
+  `ddr` varchar(200) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `motherboard`
+-- Zrzut danych tabeli `motherboard`
 --
 
-INSERT INTO `motherboard` (`id`, `producent`, `Nazwa`, `socket`, `cena`) VALUES
-(1, 'MSI', 'MSI B760 GAMING PLUS WiFi', 'LGA1700', '620'),
-(2, 'Gigabyte', 'Gigabyte Z790 D', 'LGA1700', '675'),
-(3, 'ASRock', 'ASRock H610M-HDV/M.2+ D5', 'LGA1700', '280'),
-(4, 'Gigabyte', 'Gigabyte H510M S2H V3', 'LGA1200', '240'),
-(5, 'ASUS', 'ASUS ROG STRIX B560-E GAMING WIFI', 'LGA1200', '429'),
-(6, 'Gigabyte', 'Gigabyte Z590 AORUS PRO AX', 'LGA1200', '1000'),
-(7, 'Asus', 'ASUS B650E MAX GAMING WIFI', 'AM5', '560'),
-(8, 'Asus', 'ASUS TUF GAMING B850-PLUS WIFI', 'AM5', '910'),
-(9, 'Gigabyte', 'Gigabyte X870 AORUS ELITE WIFI7', 'AM5', '1140'),
-(10, 'Gigabyte', 'Gigabyte B550 AORUS ELITE AX V2', 'AM4', '540'),
-(11, 'MSI', 'MSI A520M PRO', 'AM4', '275'),
-(12, 'ASUS', 'ASUS TUF GAMING B550M-PLUS', 'AM4', '609');
+INSERT INTO `motherboard` (`id`, `producent`, `Nazwa`, `socket`, `cena`, `ddr`) VALUES
+(1, 'MSI', 'MSI B760 GAMING PLUS WiFi', 'LGA1700', '620', 'DDR5'),
+(2, 'Gigabyte', 'Gigabyte Z790 D', 'LGA1700', '675', 'DDR5'),
+(3, 'ASRock', 'ASRock H610M-HDV/M.2+ D5', 'LGA1700', '280', 'DDR5'),
+(4, 'Gigabyte', 'Gigabyte H510M S2H V3', 'LGA1200', '240', 'DDR4'),
+(5, 'ASUS', 'ASUS ROG STRIX B560-E GAMING WIFI', 'LGA1200', '429', 'DDR4'),
+(6, 'Gigabyte', 'Gigabyte Z590 AORUS PRO AX', 'LGA1200', '1000', 'DDR4'),
+(7, 'Asus', 'ASUS B650E MAX GAMING WIFI', 'AM5', '560', 'DDR5'),
+(8, 'Asus', 'ASUS TUF GAMING B850-PLUS WIFI', 'AM5', '910', 'DDR5'),
+(9, 'Gigabyte', 'Gigabyte X870 AORUS ELITE WIFI7', 'AM5', '1140', 'DDR5'),
+(10, 'Gigabyte', 'Gigabyte B550 AORUS ELITE AX V2', 'AM4', '540', 'DDR4'),
+(11, 'MSI', 'MSI A520M PRO', 'AM4', '275', 'DDR4'),
+(12, 'ASUS', 'ASUS TUF GAMING B550M-PLUS', 'AM4', '609', 'DDR4');
 
 -- --------------------------------------------------------
 
@@ -165,7 +204,7 @@ CREATE TABLE `psu` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `psu`
+-- Zrzut danych tabeli `psu`
 --
 
 INSERT INTO `psu` (`id`, `Nazwa`, `producent`, `moc`, `cena`) VALUES
@@ -174,7 +213,9 @@ INSERT INTO `psu` (`id`, `Nazwa`, `producent`, `moc`, `cena`) VALUES
 (3, 'Gigabyte UD750GM PG5 V2 750W 80 Plus Gold', 'Gigabyte', '750W', '375'),
 (4, 'Corsair RM850x 850W 80 Plus Gold', 'Corsair', '750W', '650'),
 (5, 'FSP/Fortron PTM PRO 1350W 80 Plus Plat', 'FSP', '1350W', '520'),
-(6, 'be quiet! Pure Power 13 M 1000W 80 Plus Gold', 'be quiet!', '1000W', '650');
+(6, 'be quiet! Pure Power 13 M 1000W 80 Plus Gold', 'be quiet!', '1000W', '650'),
+(7, 'Deepcool PN850M 850W 80 Plus Gold ATX 3.1', 'Deepcool', '850W', '430'),
+(8, 'MSI MAG A750BN PCIE5 II 750W 80 Plus Bronze', 'MSI', '750W', '350');
 
 -- --------------------------------------------------------
 
@@ -191,7 +232,7 @@ CREATE TABLE `ram` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `ram`
+-- Zrzut danych tabeli `ram`
 --
 
 INSERT INTO `ram` (`id`, `Nazwa`, `producent`, `cena`, `ddr`) VALUES
@@ -221,7 +262,7 @@ CREATE TABLE `ssd` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `ssd`
+-- Zrzut danych tabeli `ssd`
 --
 
 INSERT INTO `ssd` (`id`, `Nazwa`, `producent`, `pojemnosc`, `cena`) VALUES
@@ -247,7 +288,7 @@ CREATE TABLE `thermo` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
 
 --
--- Dumping data for table `thermo`
+-- Zrzut danych tabeli `thermo`
 --
 
 INSERT INTO `thermo` (`id`, `Nazwa`, `producent`, `typ`, `cena`) VALUES
@@ -261,6 +302,12 @@ INSERT INTO `thermo` (`id`, `Nazwa`, `producent`, `typ`, `cena`) VALUES
 --
 -- Indeksy dla zrzutów tabel
 --
+
+--
+-- Indeksy dla tabeli `casepc`
+--
+ALTER TABLE `casepc`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indeksy dla tabeli `cpu`
@@ -311,53 +358,59 @@ ALTER TABLE `thermo`
   ADD PRIMARY KEY (`id`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT dla zrzuconych tabel
 --
 
 --
--- AUTO_INCREMENT for table `cpu`
+-- AUTO_INCREMENT dla tabeli `casepc`
+--
+ALTER TABLE `casepc`
+  MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT dla tabeli `cpu`
 --
 ALTER TABLE `cpu`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
--- AUTO_INCREMENT for table `cpucooler`
+-- AUTO_INCREMENT dla tabeli `cpucooler`
 --
 ALTER TABLE `cpucooler`
-  MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
--- AUTO_INCREMENT for table `gpu`
+-- AUTO_INCREMENT dla tabeli `gpu`
 --
 ALTER TABLE `gpu`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
--- AUTO_INCREMENT for table `motherboard`
+-- AUTO_INCREMENT dla tabeli `motherboard`
 --
 ALTER TABLE `motherboard`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
--- AUTO_INCREMENT for table `psu`
+-- AUTO_INCREMENT dla tabeli `psu`
 --
 ALTER TABLE `psu`
-  MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT for table `ram`
+-- AUTO_INCREMENT dla tabeli `ram`
 --
 ALTER TABLE `ram`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT for table `ssd`
+-- AUTO_INCREMENT dla tabeli `ssd`
 --
 ALTER TABLE `ssd`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT for table `thermo`
+-- AUTO_INCREMENT dla tabeli `thermo`
 --
 ALTER TABLE `thermo`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
